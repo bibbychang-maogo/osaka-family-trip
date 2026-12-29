@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 大阪・京都 10 天家族旅遊互動指南（關西風）</title>
+  <style>
+    :root {
+      --bg-base: #f7f1e3;
+      --bg-card: rgba(255, 252, 245, 0.94);
+      --text-main: #2d241e;
+      --text-muted: #6b5b4e;
+      --accent-vermilion: #b83b2a;
+      --accent-vermilion-soft: #f6e4e1;
+      --accent-indigo: #264653;
+      --accent-indigo-soft: #e6eef0;
+      --accent-gold: #b68d40;
+      --accent-gold-soft: #f7f0df;
+      --accent-matcha: #4f6d4a;
+      --accent-matcha-soft: #e8efe6;
+      --border: #dfd3c3;
+      --shadow: 0 6px 20px rgba(45, 36, 30, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-base);
+      /* 關西風和紙紋理 + 柔和青海波/暖楓漸層背景 */
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(184, 59, 42, 0.10) 0%, transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(182, 141, 64, 0.12) 0%, transparent 36%),
+        radial-gradient(circle at 80% 85%, rgba(38, 70, 83, 0.09) 0%, transparent 40%),
+        repeating-radial-gradient(
+          circle at 0 0,
+          transparent 0,
+          transparent 26px,
+          rgba(182, 141, 64, 0.045) 26px,
+          rgba(182, 141, 64, 0.045) 27px
+        );
+      min-height: 100vh;
+      line-height: 1.65;
+      padding-bottom: 84px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #264653 0%, #1d3540 55%, #6e2c23 100%);
+      color: #fdf8ee;
+      padding: 20px 16px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+      border-bottom: 3px solid var(--accent-gold);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .crest {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--accent-vermilion);
+      border: 2px solid #f0d7a7;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff8eb;
+      flex-shrink: 0;
+    }
+
+    header h1 {
+      font-size: 1.2rem;
+      letter-spacing: 0.5px;
+      font-weight: 800;
+    }
+
+    header p {
+      font-size: 0.85rem;
+      color: #f0e2cc;
+    }
+
+    .countdown-pill {
+      background: rgba(255,248,235,0.16);
+      border: 1px solid rgba(240,215,167,0.55);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #ffefd2;
+    }
+
+    /* Desktop Tabs */
+    .top-nav {
+      max-width: 960px;
+      margin: 14px auto 0;
+      padding: 0 12px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .top-nav::-webkit-scrollbar { display: none; }
+
+    .nav-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn.active {
+      background: var(--accent-vermilion);
+      color: #fff;
+      border-color: var(--accent-vermilion);
+      box-shadow: 0 4px 12px rgba(184, 59, 42, 0.28);
+    }
+
+    /* Mobile Bottom Nav */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fdf9f1;
+      border-top: 2px solid var(--accent-gold);
+      z-index: 60;
+      padding: 6px 4px;
+      box-shadow: 0 -4px 14px rgba(0,0,0,0.08);
+    }
+
+    .bottom-nav-inner {
+      display: flex;
+      justify-content: space-around;
+      gap: 2px;
+    }
+
+    .bnav-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 6px 2px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .bnav-btn.active {
+      color: var(--accent-vermilion);
+      background: var(--accent-vermilion-soft);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 16px auto;
+      padding: 0 12px;
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.22s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent-indigo);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .info-box {
+      background: #fffaf0;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-indigo);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .info-box.vermilion { border-left-color: var(--accent-vermilion); }
+    .info-box.gold { border-left-color: var(--accent-gold); background: var(--accent-gold-soft); }
+    .info-box.matcha { border-left-color: var(--accent-matcha); background: var(--accent-matcha-soft); }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+    .badge-all { background: var(--accent-indigo-soft); color: var(--accent-indigo); }
+    .badge-elder { background: var(--accent-matcha-soft); color: var(--accent-matcha); }
+    .badge-young { background: var(--accent-vermilion-soft); color: var(--accent-vermilion); }
+    .badge-time { background: #efe7d9; color: #5c4938; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent-vermilion); color: #fff; }
+    .btn-secondary { background: var(--accent-indigo); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text-main); border: 1px solid var(--border); }
+
+    /* Day selector & filters */
+    .day-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      scrollbar-width: thin;
+    }
+    .day-pill {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-align: center;
+      min-width: 78px;
+    }
+    .day-pill strong { display: block; font-size: 0.95rem; color: var(--accent-indigo); }
+    .day-pill span { font-size: 0.78rem; color: var(--text-muted); }
+    .day-pill.active {
+      background: var(--accent-indigo);
+      border-color: var(--accent-indigo);
+    }
+    .day-pill.active strong, .day-pill.active span { color: #fff; }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--accent-gold);
+      color: #fff;
+      border-color: var(--accent-gold);
+    }
+
+    .transit-card {
+      background: var(--accent-indigo-soft);
+      border: 1px solid #c7d6db;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+
+    .timeline-item {
+      background: #fffdf8;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .timeline-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .timeline-title { font-weight: 800; font-size: 1rem; color: var(--text-main); }
+    .timeline-desc { font-size: 0.92rem; color: #4a3d33; }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .check-item input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent-vermilion); }
+    .progress-wrap {
+      background: #e6dccd;
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      margin: 8px 0 14px;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-matcha), var(--accent-gold));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Japanese Cards */
+    .jp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .jp-card {
+      background: #fffdf7;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .jp-card:hover { transform: translateY(-2px); border-color: var(--accent-vermilion); }
+    .jp-zh { font-size: 0.92rem; color: var(--accent-vermilion); font-weight: 800; margin-bottom: 4px; }
+    .jp-text { font-size: 1.18rem; font-weight: 800; line-height: 1.4; margin-bottom: 4px; }
+    .jp-romaji { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* Order Cart */
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #f5ecdc;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 19, 15, 0.82);
+      z-index: 200;
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fffaf0;
+      border: 3px solid var(--accent-gold);
+      border-radius: 20px;
+      max-width: 680px;
+      width: 100%;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .modal-jp { font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 900; line-height: 1.35; color: #1f1712; margin: 14px 0; }
+    .modal-zh { font-size: 1.1rem; color: var(--accent-vermilion); font-weight: 800; }
+    .modal-romaji { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 18px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 82px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #264653;
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 300;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 720px) {
+      .top-nav { display: none; }
+      .bottom-nav { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="crest">阪</div>
+      <div>
+        <h1>2027 大阪・京都 10 天家族旅遊指南</h1>
+        <p>1/29（五）– 2/7（日）・7 人同行（含兩位長輩）</p>
+      </div>
+    </div>
+    <div class="countdown-pill" id="countdown">計算倒數中...</div>
+  </div>
+</header>
+
+<nav class="top-nav" id="topNav">
+  <button class="nav-btn active" data-tab="home">🏠 首頁總覽</button>
+  <button class="nav-btn" data-tab="itinerary">🗓️ 每日行程</button>
+  <button class="nav-btn" data-tab="transfer">✈️ 轉機指南</button>
+  <button class="nav-btn" data-tab="cards">🗣️ 日文大字卡</button>
+  <button class="nav-btn" data-tab="order">🍺 點餐與點酒</button>
+  <button class="nav-btn" data-tab="nearby">🗺️ 住宿周邊/採買</button>
+</nav>
+
+<main>
+  <!-- TAB 1: HOME -->
+  <section class="tab-panel active" id="tab-home">
+    <div class="card">
+      <div class="card-title">📌 航班與住宿重點</div>
+      <div class="grid-2">
+        <div class="info-box">
+          <strong>去程航班（2027/1/29 週五）</strong><br/>
+          • 台灣虎航 IT736：台北 (TPE) 06:35 → 石垣 (ISG) 08:35<br/>
+          • 樂桃航空 MM372：石垣 (ISG) 10:50 → 大阪 (KIX) 13:00<br/>
+          <span class="badge badge-young">石垣轉機 2 小時 15 分</span>
+        </div>
+        <div class="info-box vermilion">
+          <strong>回程航班（2027/2/7 週日）</strong><br/>
+          • 樂桃航空 MM027：大阪 (KIX) 15:25 → 台北 (TPE) 17:55<br/>
+          <span class="badge badge-all">建議 12:30 抵達機場報到</span>
+        </div>
+      </div>
+
+      <div class="info-box gold" style="margin-top:12px;">
+        <strong>連住 9 晚｜JS曉宅・翠峰（獨棟 106 ㎡）</strong><br/>
+        地址：大阪府大阪市西成区鶴見橋 1-15-7（1-15-7 Tsurumibashi, Nishinari-ku, Osaka）<br/>
+        入住：1/29 16:00 後｜退房：2/7 12:00 前｜電話：+81-677770572
+        <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="copyText('大阪府大阪市西成区鶴見橋1-15-7', '已複製日文住宿地址！')">📋 複製日文地址</button>
+          <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=1-15-7+Tsurumibashi+Nishinari+Osaka" target="_blank" rel="noopener">📍 Google Maps 導航</a>
+          <button class="btn btn-outline" onclick="openModal('住宿地址卡（給司機看）', '大阪府大阪市西成区\n鶴見橋 1-15-7\n（JS曉宅・翠峰）', 'Osaka-fu Osaka-shi Nishinari-ku Tsurumibashi 1-15-7')">🔍 放大給司機看</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📅 今日（12/29）行前準備摘要</div>
+      <div class="timeline-item">
+        <div class="timeline-head">
+          <span class="timeline-title">確認 Asahi 吹田工廠預約</span>
+          <span class="badge badge-time">建議盡早完成</span>
+        </div>
+        <p class="timeline-desc">7 位家人建議拆成 <strong>4 人 + 3 人</strong> 同時段預約（官網單筆上限 6 人），這天改搭電車前往，大家才能一起試飲生啤。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-head">
+          <span class="timeline-title">填寫 Visit Japan Web & 確認托運行李</span>
+          <span class="badge badge-time">出發前 1–2 週</span>
+        </div>
+        <p class="timeline-desc">石垣島轉機需先辦理日本入境與重掛行李，事先完成 QR Code 可幫長輩省下大量排隊時間。</p>
+      </div>
+      <button class="btn btn-primary" onclick="switchTab('itinerary')">前往查看完整 10 天行程 →</button>
+    </div>
+  </section>
+
+  <!-- TAB 2: ITINERARY -->
+  <section class="tab-panel" id="tab-itinerary">
+    <div class="card">
+      <div class="card-title">🗓️ 每日行程（含交通路線與停留時間）</div>
+      <div class="day-strip" id="dayStrip"></div>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">全部行程</button>
+        <button class="filter-btn" data-filter="elder">🍵 長輩悠閒 / 休息點</button>
+        <button class="filter-btn" data-filter="young">🛍️ 年輕人探索</button>
+      </div>
+      <div id="itineraryContent"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: TRANSFER -->
+  <section class="tab-panel" id="tab-transfer">
+    <div class="card">
+      <div class="card-title">✈️ 石垣島 (ISG) 轉機操作指南</div>
+      <div class="info-box vermilion" style="margin-bottom:14px;">
+        <strong>關鍵提醒：分開開票廉航（IT736 → MM372）</strong><br/>
+        轉機時間共 <strong>2 小時 15 分</strong>（08:35 抵達 → 10:50 起飛），<strong>樂桃國內線託運與報到通常於起飛前 30–35 分鐘截止</strong>，下機後請全家人一起快步照步驟移動！
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-head"><span class="timeline-title">Step 1｜下機後辦理日本入境審查</span><span class="badge badge-time">約 25–35 分</span></div>
+        <p class="timeline-desc">跟著「Arrival / 入国審査」指標走，準備好護照與 Visit Japan Web QR Code（可先由年輕人幫長輩截圖備用）。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-head"><span class="timeline-title">Step 2｜領取託運行李 & 過海關</span><span class="badge badge-time">約 15 分</span></div>
+        <p class="timeline-desc">在國際線轉盤拿取所有行李，走綠色海關通道（或 QR Code 自動通道）出關。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-head"><span class="timeline-title">Step 3｜步行前往國內線航廈樂桃櫃檯</span><span class="badge badge-time">約 5–10 分</span></div>
+        <p class="timeline-desc">石垣機場不大，國際線與國內線相連，依指標走到 <strong>Domestic Departure（国内線出発）</strong> 找 Peach 樂桃櫃檯。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-head"><span class="timeline-title">Step 4｜辦理樂桃報到與行李重掛</span><span class="badge badge-time">約 20 分</span></div>
+        <p class="timeline-desc">使用自助報到機或櫃檯印出登機證並託運行李，確認隨身行李重量（樂桃手提限 7kg）。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-head"><span class="timeline-title">Step 5｜通過國內線安檢 & 登機</span><span class="badge badge-time">起飛前 20 分</span></div>
+        <p class="timeline-desc">通過安檢後即可在候機室稍作休息、帶長輩上洗手間與買飲水，準備飛往關西機場 (KIX)。</p>
+      </div>
+
+      <h3 style="margin:16px 0 6px; color:var(--accent-indigo);">✅ 轉機互動檢核清單</h3>
+      <div class="progress-wrap"><div class="progress-bar" id="checkProgress"></div></div>
+      <p id="checkStatus" style="font-size:0.88rem; color:var(--text-muted); margin-bottom:10px;">已完成 0 / 5 項</p>
+      <div id="checklistContainer"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: JAPANESE CARDS -->
+  <section class="tab-panel" id="tab-cards">
+    <div class="card">
+      <div class="card-title">🗣️ 實用日文大字卡（點擊全螢幕放大）</div>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:12px;">適合問路、搭計程車、機場溝通或長輩臨時需要協助時直接拿給對方看。</p>
+      <div class="jp-grid" id="generalCardsGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: ORDERING -->
+  <section class="tab-panel" id="tab-order">
+    <div class="card">
+      <div class="card-title">🍺 餐廳點餐與居酒屋點酒卡</div>
+      <div class="filter-bar" id="orderFilterBar">
+        <button class="filter-btn active" data-ocat="restaurant">餐廳常用</button>
+        <button class="filter-btn" data-ocat="izakaya">居酒屋小菜</button>
+        <button class="filter-btn" data-ocat="drink">點酒 / 飲料</button>
+      </div>
+      <div id="orderItemsList"></div>
+
+      <div class="info-box gold" style="margin-top:14px;">
+        <strong>🧾 我的快速點餐清單</strong>
+        <p id="orderSummaryText" style="margin:8px 0; font-size:0.95rem;">尚未加入品項，點選上方「＋」即可組合整桌要點的餐飲。</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="showOrderModal()">🔍 放大給店員看</button>
+          <button class="btn btn-outline" onclick="clearOrder()">清空清單</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: NEARBY -->
+  <section class="tab-panel" id="tab-nearby">
+    <div class="card">
+      <div class="card-title">🗺️ 住宿周邊簡圖：JS曉宅・翠峰 → 花園町站</div>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:10px;">
+        從民宿步行至地鐵四橋線 <strong>花園町站</strong> 約 6–7 分鐘，沿途平緩；若長輩累了或提重物，可於商店街口攔短程計程車。
+      </p>
+      <div style="background:#fffaf0; border:1px solid var(--border); border-radius:14px; padding:10px; overflow-x:auto;">
+        <svg viewBox="0 0 640 240" width="100%" style="min-width:480px; display:block;" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="240" fill="#fbf4e6" rx="12"/>
+          <!-- Main Road -->
+          <rect x="460" y="0" width="54" height="240" fill="#e2d7c5"/>
+          <text x="487" y="128" font-size="13" fill="#6b5b4e" text-anchor="middle" transform="rotate(-90 487 128)" font-weight="bold">國道26號（四橋筋）</text>
+          <!-- Shopping Street -->
+          <rect x="110" y="102" width="350" height="36" fill="#f3d8d1" stroke="#b83b2a" stroke-dasharray="6,4" rx="6"/>
+          <text x="285" y="125" font-size="13" fill="#8f281a" text-anchor="middle" font-weight="bold">鶴見橋商店街（平緩有遮雨棚・步行約 6–7 分鐘）</text>
+          <!-- Route line -->
+          <path d="M 95 75 L 95 120 L 490 120 L 535 120" stroke="#264653" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <!-- House -->
+          <rect x="26" y="28" width="140" height="52" rx="10" fill="#b83b2a"/>
+          <text x="96" y="51" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">🏠 JS曉宅・翠峰</text>
+          <text x="96" y="69" font-size="11" fill="#ffdfd8" text-anchor="middle">鶴見橋 1-15-7</text>
+          <!-- Convenience Store / Super -->
+          <rect x="195" y="156" width="180" height="48" rx="10" fill="#4f6d4a"/>
+          <text x="285" y="177" font-size="12" fill="#fff" text-anchor="middle" font-weight="bold">🛒 商店街熟食 / 超市 / 藥妝</text>
+          <text x="285" y="194" font-size="11" fill="#e6f2e4" text-anchor="middle">日常採買 &amp; 除夕備料</text>
+          <!-- Convenience Store near station -->
+          <rect x="378" y="34" width="110" height="46" rx="8" fill="#b68d40"/>
+          <text x="433" y="54" font-size="12" fill="#fff" text-anchor="middle" font-weight="bold">便利商店</text>
+          <text x="433" y="70" font-size="10" fill="#fff6e0" text-anchor="middle">Lawson / 7-11</text>
+          <!-- Station -->
+          <rect x="520" y="88" width="104" height="64" rx="10" fill="#264653"/>
+          <text x="572" y="114" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">🚇 花園町站</text>
+          <text x="572" y="132" font-size="11" fill="#d9e7ec" text-anchor="middle">四橋線（直達難波）</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🛒 住宿周邊採買與便利商店重點</div>
+      <div class="grid-2">
+        <div class="info-box matcha">
+          <strong>便利商店（24 小時補給）</strong><br/>
+          花園町站與商店街口周邊有 Lawson、7-Eleven 與全家，適合買早餐飯糰、鮮奶、咖啡、宵夜與雨具。
+        </div>
+        <div class="info-box gold">
+          <strong>超市 &amp; 鶴見橋商店街</strong><br/>
+          沿商店街可採買水果、草莓、炸物熟食與日用品；Day 8 除夕可搭配 <strong>Life 超市</strong> 或 <strong>木津市場</strong> 買齊火鍋料與生魚片。
+        </div>
+      </div>
+      <div class="jp-grid" style="margin-top:12px;">
+        <div class="jp-card" onclick="openModal('請問最近的便利商店在哪？', '一番近いコンビニは\nどこですか？', 'Ichiban chikai konbini wa doko desu ka?')">
+          <div class="jp-zh">問路：找便利商店</div>
+          <div class="jp-text">一番近いコンビニはどこですか？</div>
+          <div class="jp-romaji">點擊放大</div>
+        </div>
+        <div class="jp-card" onclick="openModal('需要袋子', '袋をお願いします。\n（レジ袋ください）', 'Fukuro o onegai shimasu.')">
+          <div class="jp-zh">結帳：需要購物袋</div>
+          <div class="jp-text">袋をお願いします。</div>
+          <div class="jp-romaji">點擊放大</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Mobile Bottom Nav -->
+<nav class="bottom-nav" id="bottomNav">
+  <div class="bottom-nav-inner">
+    <button class="bnav-btn active" data-tab="home">🏠<span>首頁</span></button>
+    <button class="bnav-btn" data-tab="itinerary">🗓️<span>行程</span></button>
+    <button class="bnav-btn" data-tab="transfer">✈️<span>轉機</span></button>
+    <button class="bnav-btn" data-tab="cards">🗣️<span>大字卡</span></button>
+    <button class="bnav-btn" data-tab="order">🍺<span>點餐</span></button>
+    <button class="bnav-btn" data-tab="nearby">🗺️<span>周邊</span></button>
+  </div>
+</nav>
+
+<!-- Modal -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-zh" id="modalZh"></div>
+    <div class="modal-jp" id="modalJp"></div>
+    <div class="modal-romaji" id="modalRomaji"></div>
+    <button class="btn btn-primary" onclick="closeModal()">關閉大字卡</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const ITINERARY = [
+    {
+      day: "Day 1", date: "1/29 (五)", title: "抵達大阪 & Costco 和泉採買",
+      best: "包車或計程車：關西機場 → Costco 和泉（約 30–35 分）→ JS曉宅・翠峰（約 35–40 分）",
+      alt: "電車：關空快速/南海電鐵至和泉中央站轉巴士（帶大件行李較不便）",
+      items: [
+        { type: "all", title: "13:00 抵達關西機場 (KIX)", stay: "約 45–60 分", desc: "領取行李後直接集合出發前往 Costco。" },
+        { type: "young", title: "Costco 和泉倉庫店採買", stay: "約 90 分", desc: "採買 7 人份早餐、飲料、水果與宵夜食材。" },
+        { type: "elder", title: "長輩休息：LaLaport 和泉", stay: "約 90 分", desc: "與 Costco 相連，室內冷暖氣舒適，有咖啡廳與座位區可休息。" },
+        { type: "all", title: "16:30 入住 JS曉宅・翠峰 & 商店街晚餐", stay: "自由", desc: "免預約推薦：鶴見橋商店街家庭餐廳/定食（烏龍麵、炸豬排）或超市熟食早點補眠。" }
+      ]
+    },
+    {
+      day: "Day 2", date: "1/30 (六)", title: "難波、黑門市場 & 道頓堀",
+      best: "花園町站（四橋線）→ 難波站，直達免轉車（約 5 分）",
+      alt: "步行至新今宮/天下茶屋搭南海電鐵，或直接搭計程車（約 10 分）",
+      items: [
+        { type: "all", title: "黑門市場早午餐", stay: "約 90 分", desc: "免預約：現烤干貝、和牛串、壽司與關東煮，建議早點到避開尖峰人潮。" },
+        { type: "young", title: "心齋橋・美國村・道頓堀逛街", stay: "約 2–2.5 小時", desc: "藥妝採買、服飾與伴手禮。" },
+        { type: "elder", title: "長輩休息：難波 Parks / 高島屋咖啡廳", stay: "約 2 小時", desc: "高樓層室內座位舒適、洗手間乾淨且有無障礙電梯。" },
+        { type: "all", title: "晚餐：道頓堀周邊免預約聚餐", stay: "約 90 分", desc: "免預約推薦：拉麵（神座/一蘭）、迴轉壽司或大阪燒（如欲吃蟹道樂本店建議事前預約）。" }
+      ]
+    },
+    {
+      day: "Day 3", date: "1/31 (日)", title: "大阪城公園 & 天王寺悠閒走走",
+      best: "花園町站 → 四橋線至本町 → 轉中央線至谷町四丁目站（約 22 分）",
+      alt: "搭計程車直達大阪城公園周邊（約 20 分，省步行）",
+      items: [
+        { type: "all", title: "大阪城公園", stay: "約 2 小時", desc: "推薦搭乘園區小火車（Road Train），長輩免走長路就能看城堡拍照。" },
+        { type: "elder", title: "天王寺：阿倍野近鐵百貨 / 展望台", stay: "約 2 小時", desc: "全室內逛街與咖啡廳休息，免吹冷風。" },
+        { type: "all", title: "晚餐：新世界通天閣串炸 / 關東煮", stay: "約 90 分", desc: "免預約：關西風高湯關東煮（蘿蔔、牛筋、蛋）暖胃且長輩友善，離民宿近。" }
+      ]
+    },
+    {
+      day: "Day 4", date: "2/1 (一)", title: "京都慢旅一日遊（嵐山 & 清水寺）",
+      best: "7 人建議包車往返京都（嵐山→清水寺→大阪民宿），長輩最省體力",
+      alt: "電車：花園町→梅田→阪急京都線至嵐山/河原町（單程約 65–75 分）",
+      items: [
+        { type: "all", title: "嵐山渡月橋 & 竹林小徑口", stay: "約 2 小時", desc: "拍照後長輩可在河畔茶屋喝熱茶賞景，免走全程上坡。" },
+        { type: "elder", title: "清水寺周邊茶屋休息", stay: "約 2 小時", desc: "二年坂/三年坂找免預約傳統茶屋、團子或烏龍麵店，慢慢逛。" },
+        { type: "all", title: "返回大阪晚餐：大阪燒 / 炒麵", stay: "約 75 分", desc: "免預約備選：百貨美食街大阪燒、鐵板燒或家庭餐廳。" }
+      ]
+    },
+    {
+      day: "Day 5", date: "2/2 (二)", title: "Asahi 啤酒吹田工廠 & 梅田商圈",
+      best: "花園町 → 四橋線西梅田 → 步行至 JR 大阪站 → JR 京都線吹田站（約 35–40 分）",
+      alt: "轉阪急千里線至吹田站（步行約 10 分）｜提醒：搭電車才能全家一起試飲！",
+      items: [
+        { type: "all", title: "Asahi 啤酒吹田工廠導覽", stay: "約 90 分", desc: "需事前分拆 4+3 人預約。全室內有座位與 VR 體驗，試飲新鮮生啤/無酒精飲料。" },
+        { type: "all", title: "午餐：吹田 Green Place 或梅田百貨美食街", stay: "約 75 分", desc: "免預約：定食、烏龍麵、漢堡排等，適合 7 人彈性候位。" },
+        { type: "young", title: "梅田商圈：Yodobashi / 動漫周邊", stay: "約 2 小時", desc: "電器與伴手禮採買。" },
+        { type: "elder", title: "長輩下午茶：芭蕉庵蕨餅 / 百貨咖啡廳", stay: "約 90 分", desc: "現磨黃豆粉溫熱蕨餅，軟 Q 適合長輩。" }
+      ]
+    },
+    {
+      day: "Day 6", date: "2/3 (三)", title: "奈良東大寺 & 餵鹿半日遊",
+      best: "花園町 → 難波 → 近鐵奈良線急行至近鐵奈良站（約 50 分）",
+      alt: "包車直達東大寺周邊停車場（約 45–50 分）",
+      items: [
+        { type: "all", title: "奈良公園 & 東大寺大佛殿", stay: "約 2.5 小時", desc: "以平地為主，大佛殿有無障礙動線。" },
+        { type: "elder", title: "茶屋休息 & 中谷堂艾草麻糬", stay: "約 60 分", desc: "長輩累了可提早搭近鐵回難波或民宿休息。" },
+        { type: "all", title: "晚餐：難波拉麵 / 居酒屋", stay: "約 90 分", desc: "免預約：炒麵、唐揚雞、煎餃、炙燒串燒與生啤。" }
+      ]
+    },
+    {
+      day: "Day 7", date: "2/4 (四)", title: "港區海遊館 & 天保山慢旅",
+      best: "花園町 → 四橋線本町 → 轉中央線至大阪港站（約 25 分）",
+      alt: "計程車直達天保山（約 20–25 分）",
+      items: [
+        { type: "elder", title: "天保山海遊館", stay: "約 2.5 小時", desc: "全室內冷暖氣舒適、坡道平緩且隨處有長椅，非常適合長輩。" },
+        { type: "all", title: "天保山市場街午餐 & 摩天輪", stay: "約 2 小時", desc: "免預約：蛋包飯、烏龍麵、章魚燒等選擇豐富。" }
+      ]
+    },
+    {
+      day: "Day 8", date: "2/5 (五・除夕)", title: "木津批發市場 & 圍爐年夜飯",
+      best: "花園町 → 四橋線大國町站，步行約 3 分至木津市場（約 8 分）",
+      alt: "步行或短程計程車約 6–8 分即達",
+      items: [
+        { type: "all", title: "木津批發市場採買年菜", stay: "約 90 分", desc: "現吃海鮮丼，並可採買生魚片、帝王蟹腳、和牛與草莓。" },
+        { type: "elder", title: "方案 A（在家圍爐）：JS曉宅・翠峰豪華海陸鍋", stay: "整晚", desc: "搭配 Life 超市高湯/蔬菜與 Day 1 Costco 食材，7 人圍坐最溫馨！" },
+        { type: "all", title: "方案 B（外出餐廳）：壽喜燒老店 / 蟹道樂 / 飯店 Buffet", stay: "約 2 小時", desc: "若想免洗碗，建議提前 1–2 個月預訂包廂。" }
+      ]
+    },
+    {
+      day: "Day 9", date: "2/6 (六)", title: "最後採買 & 打包整理日",
+      best: "花園町 → 難波 / 心齋橋（約 5 分）",
+      alt: "民宿周邊商店街與唐吉訶德補齊伴手禮",
+      items: [
+        { type: "young", title: "補齊藥妝與伴手禮", stay: "約 2–3 小時", desc: "最後衝刺免稅採買。" },
+        { type: "elder", title: "下午回民宿休息與整理 7 人行李", stay: "約 2–3 小時", desc: "確認託運重量，避免隔天機場超重。" }
+      ]
+    },
+    {
+      day: "Day 10", date: "2/7 (日)", title: "悠閒退房 & 平安返台",
+      best: "計程車至天下茶屋站 → 南海電鐵空港急行直達關西機場（約 45–50 分）",
+      alt: "包車直接從 JS曉宅・翠峰 送至關西機場（約 45 分，7 人最省力）",
+      items: [
+        { type: "all", title: "12:00 前退房出發前往關西機場", stay: "約 50 分", desc: "建議 12:30 抵達機場辦理樂桃 MM027 報到與託運。" },
+        { type: "all", title: "15:25 樂桃 MM027 起飛 → 17:55 抵達台北", stay: "航程 3.5 小時", desc: "平安快樂返家！" }
+      ]
+    }
+  ];
+
+  const CHECKLIST = [
+    "已準備全員護照與 Visit Japan Web QR Code",
+    "已完成 IT736 下機後的日本入境審查",
+    "已領取所有託運行李並通過海關",
+    "已至國內線航廈完成樂桃 MM372 報到與託運",
+    "已通過國內線安檢並確認登機門"
+  ];
+
+  const GENERAL_CARDS = [
+    { zh: "人數：共 7 位（含 2 位長輩）", jp: "大人7人です。\n（年配の者が2人います）", romaji: "Otona nana-nin desu." },
+    { zh: "需要有座位的椅子 / 休息", jp: "座れる席をお願いできますか？", romaji: "Suwareru seki o onegai dekimasu ka?" },
+    { zh: "請問電梯在哪裡？", jp: "エレベーターはどこですか？", romaji: "Erebētā wa doko desu ka?" },
+    { zh: "請問洗手間在哪裡？", jp: "トイレはどこですか？", romaji: "Toire wa doko desu ka?" },
+    { zh: "不要冰塊（常溫/溫水）", jp: "氷なしでお願いします。\n（お湯があれば嬉しいです）", romaji: "Kōri nashi de onegai shimasu." },
+    { zh: "請問可以刷卡嗎？", jp: "クレジットカードは\n使えますか？", romaji: "Kurejitto kādo wa tsukaemasu ka?" }
+  ];
+
+  const ORDER_ITEMS = [
+    { id: "r1", cat: "restaurant", zh: "中文菜單（如果有）", jp: "中国語のメニューはありますか？" },
+    { id: "r2", cat: "restaurant", zh: "免費熱茶 / 溫水", jp: "温かいお茶をお願いします" },
+    { id: "r3", cat: "restaurant", zh: "小碗 / 分食盤", jp: "取り皿をお願いします" },
+    { id: "r4", cat: "restaurant", zh: "結帳（一起結）", jp: "お会計をお願いします" },
+    { id: "i1", cat: "izakaya", zh: "毛豆（枝豆）", jp: "枝豆" },
+    { id: "i2", cat: "izakaya", zh: "日式炸雞（唐揚雞）", jp: "鶏の唐揚げ" },
+    { id: "i3", cat: "izakaya", zh: "玉子燒", jp: "だし巻き卵" },
+    { id: "i4", cat: "izakaya", zh: "綜合串燒（鹽味）", jp: "焼き鳥盛り合わせ（塩）" },
+    { id: "d1", cat: "drink", zh: "生啤酒（大/中杯）", jp: "生ビール" },
+    { id: "d2", cat: "drink", zh: "角嗨（Highball）", jp: "ハイボール" },
+    { id: "d3", cat: "drink", zh: "梅酒（加冰/蘇打）", jp: "梅酒" },
+    { id: "d4", cat: "drink", zh: "無酒精啤酒 / 烏龍茶", jp: "ウーロン茶 / ノンアルコールビール" }
+  ];
+
+  let currentDay = 0;
+  let currentFilter = "all";
+  let currentOrderCat = "restaurant";
+  let orderCart = {};
+  let checkState = {};
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2000);
+  }
+
+  function copyText(text, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => showToast(msg));
+    } else {
+      showToast(msg);
+    }
+  }
+
+  function openModal(zh, jp, romaji) {
+    document.getElementById("modalZh").textContent = zh;
+    document.getElementById("modalJp").innerText = jp;
+    document.getElementById("modalRomaji").textContent = romaji || "";
+    document.getElementById("modalBackdrop").classList.add("open");
+  }
+
+  function closeModal() {
+    document.getElementById("modalBackdrop").classList.remove("open");
+  }
+
+  function switchTab(tabId) {
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    document.getElementById("tab-" + tabId).classList.add("active");
+    document.querySelectorAll("[data-tab]").forEach(b => {
+      b.classList.toggle("active", b.getAttribute("data-tab") === tabId);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function updateCountdown() {
+    const target = new Date("2027-01-29T06:35:00+08:00");
+    const now = new Date();
+    const diffDays = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+    document.getElementById("countdown").textContent = diffDays > 0 ? `距離出發還有 ${diffDays} 天` : "旅途愉快！";
+  }
+
+  function renderDayStrip() {
+    const strip = document.getElementById("dayStrip");
+    strip.innerHTML = ITINERARY.map((d, idx) => `
+      <button class="day-pill ${idx === currentDay ? "active" : ""}" onclick="selectDay(${idx})">
+        <strong>${d.day}</strong>
+        <span>${d.date}</span>
+      </button>
+    `).join("");
+  }
+
+  function selectDay(idx) {
+    currentDay = idx;
+    renderDayStrip();
+    renderItinerary();
+  }
+
+  function renderItinerary() {
+    const d = ITINERARY[currentDay];
+    const items = d.items.filter(it => currentFilter === "all" || it.type === currentFilter || it.type === "all");
+    document.getElementById("itineraryContent").innerHTML = `
+      <h3 style="color:var(--accent-vermilion); margin-bottom:10px;">${d.day}｜${d.date}：${d.title}</h3>
+      <div class="transit-card">
+        <strong>🚇 當日交通路線建議</strong><br/>
+        • <strong>最優解：</strong>${d.best}<br/>
+        • <strong>次優解：</strong>${d.alt}
+      </div>
+      ${items.map(it => {
+        const badgeClass = it.type === "elder" ? "badge-elder" : it.type === "young" ? "badge-young" : "badge-all";
+        const badgeLabel = it.type === "elder" ? "長輩友善/休息" : it.type === "young" ? "年輕人探索" : "全體同行";
+        return `
+          <div class="timeline-item">
+            <div class="timeline-head">
+              <span class="timeline-title">${it.title}</span>
+              <div>
+                <span class="badge ${badgeClass}">${badgeLabel}</span>
+                <span class="badge badge-time">停留：${it.stay}</span>
+              </div>
+            </div>
+            <p class="timeline-desc">${it.desc}</p>
+          </div>
+        `;
+      }).join("")}
+    `;
+  }
+
+  function renderChecklist() {
+    const box = document.getElementById("checklistContainer");
+    box.innerHTML = CHECKLIST.map((txt, i) => `
+      <label class="check-item">
+        <input type="checkbox" ${checkState[i] ? "checked" : ""} onchange="toggleCheck(${i})" />
+        <span>${txt}</span>
+      </label>
+    `).join("");
+    const done = Object.values(checkState).filter(Boolean).length;
+    const pct = Math.round((done / CHECKLIST.length) * 100);
+    document.getElementById("checkProgress").style.width = pct + "%";
+    document.getElementById("checkStatus").textContent = `已完成 ${done} / ${CHECKLIST.length} 項（${pct}%）`;
+  }
+
+  function toggleCheck(i) {
+    checkState[i] = !checkState[i];
+    renderChecklist();
+  }
+
+  function renderGeneralCards() {
+    document.getElementById("generalCardsGrid").innerHTML = GENERAL_CARDS.map(c => `
+      <div class="jp-card" onclick="openModal('${c.zh.replace(/'/g,"\\'")}', '${c.jp.replace(/\n/g,"\\n").replace(/'/g,"\\'")}', '${c.romaji.replace(/'/g,"\\'")}')">
+        <div class="jp-zh">${c.zh}</div>
+        <div class="jp-text">${c.jp.replace(/\n/g,"<br/>")}</div>
+        <div class="jp-romaji">點擊全螢幕放大</div>
+      </div>
+    `).join("");
+  }
+
+  function renderOrderItems() {
+    const list = ORDER_ITEMS.filter(x => x.cat === currentOrderCat);
+    document.getElementById("orderItemsList").innerHTML = list.map(x => {
+      const qty = orderCart[x.id] || 0;
+      return `
+        <div class="order-item">
+          <div>
+            <strong>${x.zh}</strong><br/>
+            <span style="font-size:0.9rem; color:var(--text-muted);">${x.jp}</span>
+          </div>
+          <div class="qty-ctrl">
+            <button class="qty-btn" onclick="changeQty('${x.id}', -1)">−</button>
+            <strong style="min-width:18px; text-align:center;">${qty}</strong>
+            <button class="qty-btn" onclick="changeQty('${x.id}', 1)">＋</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+    const selected = ORDER_ITEMS.filter(x => (orderCart[x.id] || 0) > 0);
+    document.getElementById("orderSummaryText").textContent = selected.length
+      ? selected.map(x => `${x.jp} × ${orderCart[x.id]}`).join("、")
+      : "尚未加入品項，點選上方「＋」即可組合整桌要點的餐飲。";
+  }
+
+  function changeQty(id, delta) {
+    orderCart[id] = Math.max(0, (orderCart[id] || 0) + delta);
+    renderOrderItems();
+  }
+
+  function clearOrder() {
+    orderCart = {};
+    renderOrderItems();
+  }
+
+  function showOrderModal() {
+    const selected = ORDER_ITEMS.filter(x => (orderCart[x.id] || 0) > 0);
+    if (!selected.length) { showToast("請先加入至少一個品項！"); return; }
+    const jp = "すみません、これをお願いします：\n" + selected.map(x => `・${x.jp} × ${orderCart[x.id]}`).join("\n");
+    openModal("點餐清單（給店員看）", jp, "Sumimasen, kore o onegai shimasu.");
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+    });
+    document.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.getAttribute("data-filter");
+        renderItinerary();
+      });
+    });
+    document.querySelectorAll("[data-ocat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-ocat]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentOrderCat = btn.getAttribute("data-ocat");
+        renderOrderItems();
+      });
+    });
+    updateCountdown();
+    renderDayStrip();
+    renderItinerary();
+    renderChecklist();
+    renderGeneralCards();
+    renderOrderItems();
+  });
+</script>
+</body>
+</html>
